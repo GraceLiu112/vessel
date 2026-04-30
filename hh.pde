@@ -1,5 +1,3 @@
-float suitcaseX = -100;
-float suitcaseY = 330;
 float cloudX = 0;
 
 void setup() {
@@ -7,18 +5,10 @@ void setup() {
 }
 
 void draw() {
-  background(235, 225, 205); // old paper color
+  background(235, 225, 205); 
   
   drawSkyPattern();
   drawLondonStreet();
-
-  
-  suitcaseX += 2;
-  if (suitcaseX > width + 100) {
-    suitcaseX = -120;
-  }
-  
-
 }
 
 void drawSkyPattern() {
@@ -79,5 +69,14 @@ void drawLondonStreet() {
   // street
   fill(120, 115, 105);
   rect(0, 370, width, 130);
+  
+  // brick pattern on street
+  stroke(90, 85, 80);
+  for (int y = 390; y < height; y += 25) {
+    line(0, y, width, y);
+  }
+  for (int x = 0; x < width; x += 60) {
+    line(x, 370, x - 30, height);
+  }
 
 }
